@@ -1,6 +1,23 @@
 from django.db import models
+from datetime import datetime
 
 # Create your models here.
+
+
+class SoftDeleteModel(models.Model):
+    is_deleted = models.BooleanField(default=False)
+    deleted_at = models.DateTimeField(null=True, blank=True)
+
+    def delete(self, *args, **kwargs):
+        self.is_deleted = True
+        self.deleted_at = datetime.now()
+        self.save()
+
+    def hard_delete(self):
+        return super().delete()
+
+    class Meta:
+        abstract = True
 
 
 class Category(models.Model):
@@ -11,7 +28,7 @@ class Category(models.Model):
         return self.name
 
 
-class Supplier(models.Model):
+class Supplier(SoftDeleteModel):
     name = models.CharField(max_length=150)
     phone = models.CharField(max_length=20)
 

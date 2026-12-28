@@ -15,10 +15,9 @@ urlpatterns = [
     path('categories/create/', CategoryCreateAPIView.as_view()),
     path('categories/<int:pk>/', CategoryDetailAPIView.as_view()),
 
-
     path('products/', ProductListAPIView.as_view()),
     path('products/create/', ProductCreateAPIView.as_view()),
     path('products/<int:pk>/', ProductDetailAPIView.as_view()),
-    path('products/<int:pk>/edit/', ProductUpdateDeleteAPIView.as_view())
-    
+    path('products/<int:pk>/update/', ProductUpdateDeleteAPIView.as_view()),
+
 ]
